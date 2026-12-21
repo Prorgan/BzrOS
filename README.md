@@ -11,6 +11,9 @@ By default, you can only read or execute files (I have not included support for 
 The "r" command is for reboot, "c" is to clear the screen.
 The letter "S", which is always visible in the interface, serves as a kind of "system disk label" recorded in the file table (though it is not an actual file).
 
+### Interaction between the kernel and programs
+In version 1.1.0, a mechanism was added for programs to interface with the kernel using the instruction "call 0000:8200h", with an operation code specified in the "si" register (0x01 — accessing the file system to retrieve information about a specific file from the file table for subsequent operations; for this function, the "di" and "dl" registers must also be set beforehand; 0x02 — reboot). Please refer to the source code for further details.
+
 ## File system
 Extremely simple. Filenames consist of a single character.
 
