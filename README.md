@@ -15,8 +15,9 @@ The kernel performs the core work of launching files, reading the file table, ha
 ## Interface
 A specific command line interface is used, where each command consists of a single character followed by the Enter key. This serves as the primary means for the user to interact with the operating system. The "f" command displays a list of files in the file table of the selected disk, while the "l" command allows for the execution of files from that disk; other commands are also available.
 
-## File system
-Extremely simple. Starting with version 1.2.0, the standard filename length is 2 characters (previously, it was 1 character). At the beginning of the table, there is a single-character disk label (which is not a file). The value 0x0000 serves as the end-of-table marker. The value 0xFFFF can be used to mark deleted or skipped files (which the file system intentionally ignores).
+## File system ("BzrOS-FS")
+Extremely simple. Starting with version 1.2.0, the standard filename length is 2 characters (previously, it was 1 character). Also, in the file table, immediately following the byte that indicates the table's size, there is a drive letter label (which is not, in itself, a file!). The value 0x0000 serves as the end-of-table marker. The value 0xFFFF can be used to mark deleted or skipped files (which the file system intentionally ignores).
+Starting with version 1.3.0, the format for specifying file parameters in the table has changed slightly. It now uses the form "dw 0xNNNN" instead of "db 0xNN". This change was made to allow for the possibility of bypassing certain limitations, should one wish to do so. Also, starting with this version, the size of the file table (in sectors) is located at the beginning of the table itself (by default, this value is 0x02; while standard BzrOS can support tables up to size 0x03, you may specify virtually any value if you use BzrOS-FS outside of the BzrOS operating system).
 
 ## Hello World
 A simple built-in demonstration program. File "HL".
